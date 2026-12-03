@@ -983,12 +983,14 @@ function shuffleCards() {
 function switchDeck(newDeck) {
   currentDeck = newDeck;
   currentIndex = 0;
+  if (speakerBtn) speakerBtn.style.display = 'inline-flex';
   if (deckSelect) deckSelect.value = newDeck;
   renderCard();
 }
 
 function switchMode(newMode) {
   mode = newMode;
+  if (speakerBtn) speakerBtn.style.display = 'inline-flex';
   modeButtons.forEach((button) => {
     button.classList.toggle('active', button.dataset.mode === newMode);
   });
